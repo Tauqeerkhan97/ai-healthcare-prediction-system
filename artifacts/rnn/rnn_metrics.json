@@ -1,0 +1,148 @@
+{
+  "model_name": "simple_rnn_ecg",
+  "task_type": "sequence_rnn",
+  "architecture": "SimpleRNN(48) -> SimpleRNN(24) -> Dense(24) -> Softmax(3)",
+  "dataset": "MIT-BIH Arrhythmia Database (PhysioNet)",
+  "subset_mode": true,
+  "window_size": 180,
+  "split_records": {
+    "train": [
+      "101",
+      "106",
+      "108",
+      "109",
+      "112",
+      "115",
+      "116",
+      "118",
+      "119",
+      "122"
+    ],
+    "val": [
+      "100",
+      "103",
+      "111",
+      "113"
+    ],
+    "test": [
+      "105",
+      "121",
+      "221",
+      "232",
+      "233"
+    ]
+  },
+  "split_sizes": {
+    "train": 4000,
+    "val": 1600,
+    "test": 2000
+  },
+  "accuracy": 0.6875,
+  "precision": 0.4309,
+  "recall": 0.4565,
+  "f1_score": 0.4084,
+  "weighted_f1": 0.7007,
+  "roc_auc": 0.7615,
+  "confusion_matrix": [
+    [
+      1262,
+      51,
+      187
+    ],
+    [
+      12,
+      17,
+      267
+    ],
+    [
+      87,
+      21,
+      96
+    ]
+  ],
+  "labels": [
+    "Normal (N)",
+    "Supraventricular (S)",
+    "Ventricular (V)"
+  ],
+  "per_class_metrics": {
+    "Normal (N)": {
+      "precision": 0.9273,
+      "recall": 0.8413,
+      "f1_score": 0.8822,
+      "support": 1500
+    },
+    "Supraventricular (S)": {
+      "precision": 0.191,
+      "recall": 0.0574,
+      "f1_score": 0.0883,
+      "support": 296
+    },
+    "Ventricular (V)": {
+      "precision": 0.1745,
+      "recall": 0.4706,
+      "f1_score": 0.2546,
+      "support": 204
+    }
+  },
+  "epochs_trained": 12,
+  "history": {
+    "loss": [
+      1.0766,
+      0.7536,
+      0.9169,
+      1.0461,
+      0.5808,
+      0.4566,
+      0.4272,
+      0.3902,
+      0.3649,
+      0.3728,
+      0.3698,
+      0.366
+    ],
+    "val_loss": [
+      0.7556,
+      0.7951,
+      0.8106,
+      0.8385,
+      0.4587,
+      0.2699,
+      0.2268,
+      0.1834,
+      0.1771,
+      0.207,
+      0.1936,
+      0.2531
+    ],
+    "accuracy": [
+      0.8025,
+      0.3927,
+      0.3587,
+      0.6815,
+      0.6695,
+      0.7542,
+      0.7523,
+      0.756,
+      0.7552,
+      0.7638,
+      0.7508,
+      0.76
+    ],
+    "val_accuracy": [
+      0.6775,
+      0.5494,
+      0.5331,
+      0.5531,
+      0.9169,
+      0.9644,
+      0.965,
+      0.9681,
+      0.9613,
+      0.94,
+      0.935,
+      0.8988
+    ]
+  },
+  "generated_at": "2026-12-30T05:13:12.831788+00:00"
+}
