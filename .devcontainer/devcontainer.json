@@ -1,0 +1,16 @@
+{
+  "name": "AI Healthcare Prediction System",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install --no-cache-dir -r backend/requirements.txt -r frontend/requirements.txt && chmod +x start_codespaces.sh",
+  "forwardPorts": [8000, 8501],
+  "portsAttributes": {
+    "8000": {
+      "label": "FastAPI Backend",
+      "onAutoForward": "notify"
+    },
+    "8501": {
+      "label": "Streamlit Dashboard",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
