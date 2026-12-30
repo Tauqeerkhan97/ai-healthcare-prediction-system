@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -22,12 +23,22 @@ load_dotenv()
 
 
 def _get_api_base_url() -> str:
-    try:
-        if "API_BASE_URL" in st.secrets:
-            return str(st.secrets["API_BASE_URL"]).rstrip("/")
-    except Exception:
-        pass
-    return os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+    env_url = os.getenv("API_BASE_URL")
+    if env_url:
+        return env_url.rstrip("/")
+
+    secrets_paths = [
+        Path.cwd() / ".streamlit" / "secrets.toml",
+        Path.home() / ".streamlit" / "secrets.toml",
+    ]
+    if any(p.exists() for p in secrets_paths):
+        try:
+            if "API_BASE_URL" in st.secrets:
+                return str(st.secrets["API_BASE_URL"]).rstrip("/")
+        except Exception:
+            pass
+
+    return "http://localhost:8000"
 
 
 API_BASE_URL = _get_api_base_url()
